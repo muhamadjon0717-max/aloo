@@ -27,3 +27,24 @@ class Product(models.Model):
         verbose_name = "Mahsulot"
         verbose_name_plural = "Mahsulotlar"
         ordering = ["-created_at"]
+
+
+# class Profile(models.Models):
+#     user = models.OneToOnefiled(User, on_delate=models.CASCADE)
+#     bio = model.TextField()
+#     image = model.Imagefield(upload_to = '/profile')
+#
+# class Course(models.Model):
+#     name = models.CharField(max_length= 200)
+#
+# class Student(models.Model):
+#     name = models.CharField(max_length=200)
+#     course = models.ForeignKey(Course,on_delate=models.CASCADE)
+#
+
+class Subject(models.Model):
+    name = models.CharField(max_length=200)
+
+class Student(models.Model):
+    name = models.CharField(max_length=200)
+    subject = ManyToManyField(Subject)
